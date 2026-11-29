@@ -55,7 +55,7 @@ import { expectClockShown, expectScoreDrawn, freshShed, scorePrint } from "./she
 // a minute. `dispatch` is used only for the language, time up (`Tick`), and a keep that no button offers.
 
 async function openGame(page: Page, lang: "ja" | "en") {
-  await page.goto(`./?lang=${lang}`);
+  await page.goto(`./?judge=1&lang=${lang}`);
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 }

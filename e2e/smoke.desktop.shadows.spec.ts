@@ -21,7 +21,7 @@ test("REQ-7.9, REQ-7.13: plays trial 4 with the mouse only: a wrong and a right 
   const errors = collectErrors(page);
   const click = clicker(page);
   await rigSeed(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 
@@ -55,7 +55,7 @@ test("REQ-7.9.3: a press that starts on a button does not walk the hero, and a p
   page,
 }) => {
   const click = clicker(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await enterShadows(page, click);
   const box = (await page.locator("canvas").boundingBox())!;

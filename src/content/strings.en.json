@@ -182,5 +182,8 @@
     "newBest": "New best!",
     "best": "Best {0}",
     "again": "Play again"
+  },
+  "grownups": {
+    "enter": "For parents"
   }
 }

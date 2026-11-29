@@ -27,6 +27,14 @@ There are no numbered releases: the `submitted` tag marks the version entered in
 
 ### Added
 
+- A parent screen and the judges' way in. A "For parents" button under the title's lowest entrance opens a page, in
+  Japanese or English, that says for each lesson L1 to L5 what the child does, what it means with a real AI, what the
+  game simplifies and a question to ask; how to play together; what the game does not teach or replace; and what it
+  does with the network and with data. Its language buttons switch the game too, and the way back keeps the choice.
+  `?judge=1&trial=n` (1 to 6) now opens that trial at its normal start, and `?judge=1` shows a state strip
+  above the game. `window.__game` exists only in judge mode, and the smoke tests navigate with `?judge=1`. The README's
+  "Play", "For judges" (with a 4-minute path) and "For parents" sections are written. No rule of trials 1 to 6
+  changes. Spec in `.kiro/specs/10-parent-judge/`; no invariant added.
 - Trial 6, The Hollow Crown ("use it all", learning goals L1 to L5) is the last trial. It has no clock and no score:
   the town's three lamps are dark, and each is lit by one chain of five steps. Tell the wisp the lamp (a roof card and
   a light card; with one card the wisp asks for the other), give it the tool for the job at the shed's door (a secret

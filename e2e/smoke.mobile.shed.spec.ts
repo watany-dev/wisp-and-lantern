@@ -47,7 +47,7 @@ import {
 
 async function openGame(page: Page, lang: "ja" | "en") {
   await rigSeed(page);
-  await page.goto(`./?lang=${lang}`);
+  await page.goto(`./?judge=1&lang=${lang}`);
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 }

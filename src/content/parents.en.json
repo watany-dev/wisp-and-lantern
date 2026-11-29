@@ -1,1 +1,104 @@
-{ "lessons": [] }
+{
+  "heading": "For parents",
+  "back": "Back to the title",
+  "languageLabel": "Language",
+  "languageName": "English",
+  "intro": "Wisp & Lantern is a game about working with an AI helper. The helper is a wisp: it does nothing until it is asked, it does what it is told, and it sometimes gets things wrong. Each trial turns one habit of using a real AI into a short game.",
+  "age": "Made for children aged 5 to 8, with a grown-up nearby. The child's screens use pictures and short lines, and the Japanese uses only hiragana and katakana. Trials 1 to 5 last 60 seconds each; trial 6 has no clock.",
+  "lessonsTitle": "The five lessons",
+  "lessonLabels": {
+    "trials": "Where",
+    "game": "In the game",
+    "real": "With a real AI",
+    "limit": "What the game simplifies",
+    "ask": "Ask your child"
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "name": "Tell it clearly",
+      "trials": "Trial 1 (tap the title's Tap to start card) and trial 6 (the Light the town button)",
+      "game": "The child picks a color card and an object card. The wisp brings what the cards say; for a card left out it chooses by itself, so a vague request brings something else.",
+      "real": "A vague request gets a guess. Saying what you want, and what matters about it, gets you closer.",
+      "limit": "The wisp always keeps every card it is given. A real AI can misread even a clear request, so the result still needs a look.",
+      "ask": "What did you tell the wisp? What did it choose by itself?"
+    },
+    {
+      "id": "L2",
+      "name": "Hand over the tools",
+      "trials": "Trial 2 (the Free the cat button) and trial 6",
+      "game": "Each puzzle has one tool that fits. The wisp tries exactly the tool it is handed, and the child can try again as often as they like.",
+      "real": "An AI can only act through the tools and permissions it is given. Give what the job needs, and not more.",
+      "limit": "In the game one tool fits one job and the wisp never uses a tool in another way. Real tools and permissions are not matched to jobs like this, and an AI may use them in ways you did not expect.",
+      "ask": "Why did that tool work, and the other one not?"
+    },
+    {
+      "id": "L3",
+      "name": "Check it",
+      "trials": "Trial 3 (the Check the stars button) and trial 6",
+      "game": "The wisp brings five stars and one or two are fakes. A fake shines too brightly and has a dotted rim, so the child can tell by looking, and decides real or fake before keeping them.",
+      "real": "An AI makes mistakes that can look right. Check an answer before you use it or pass it on.",
+      "limit": "The fake always has a clue you can see, and checking takes one tap. Real mistakes can be hard to see, and checking them can take time and someone who knows the subject.",
+      "ask": "How did you know that star was a fake?"
+    },
+    {
+      "id": "L4",
+      "name": "Keep secrets",
+      "trials": "Trial 4 (the Keep the secrets button) and trial 6",
+      "game": "One thing at a time is in front of the wisp. A house key, an address and a password are secrets; a candy, a ball and a flower are fine to give.",
+      "real": "Do not type passwords, addresses or other private details into an AI, or into anything that sends what you type somewhere else.",
+      "limit": "The game sorts six things into two fixed kinds. Real cases are less clear and need a grown-up, and the game does not show what a real service does with what it is given.",
+      "ask": "Which things did you keep to yourself, and why?"
+    },
+    {
+      "id": "L5",
+      "name": "Tell it what's wrong",
+      "trials": "Trial 5 (the Fix the lantern button) and trial 6",
+      "game": "The wisp brings a lantern that is right in every part but one. The child taps that part (where) and picks how it should be (how), and the wisp changes exactly that part.",
+      "real": "When a result is almost right, say which part to change and how, instead of asking again from the start.",
+      "limit": "The wisp changes exactly the part it is told and nothing else. A real AI may change more, or less, than you asked.",
+      "ask": "Which part did you tell the wisp to change?"
+    }
+  ],
+  "sections": [
+    {
+      "id": "together",
+      "title": "Playing together",
+      "items": [
+        "Play the first round of each trial with your child, and let them do the tapping.",
+        "After a trial, ask the question under its lesson. Talking about it is the lesson; the score is not.",
+        "When your child sees an AI tool at home or at school, ask: What did you tell it? What did you give it? Did you check it?",
+        "Trial 6 (the Light the town button) puts the five steps in one chain: tell, give, go, check and fix."
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the game does not teach or replace",
+      "items": [
+        "The rules of the game are fixed so that a child can learn one habit at a time. They are a picture of the habit, not a description of how any real AI behaves.",
+        "The game does not teach that AI knows everything, that it is always right when asked well, or that it is a friend or family.",
+        "It does not name or recommend any product, and it does not use fear to make children obey.",
+        "It does not teach how to use a particular AI, and it does not replace your family's rules about AI apps, accounts and age limits."
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Network and saving",
+      "items": [
+        "The page is a set of files served by GitHub Pages. After the first load the game makes no network requests, so it keeps working in airplane mode while the page stays open.",
+        "There is no sign-in, no advertising and no analytics. The game sends nothing about your child.",
+        "Nothing is saved on the device: no cookies and no local storage. Closing or reloading the page clears the best scores and goes back to the starting language.",
+        "There is no offline install. Reloading the page while offline is not supported; reload it when you are online."
+      ]
+    },
+    {
+      "id": "language",
+      "title": "Language",
+      "items": [
+        "The buttons at the top switch this page and the game between Japanese and English. The choice stays when you go back to the title, and it does not change your child's game.",
+        "The game starts in the language in the address (?lang=ja or ?lang=en), else the browser's language, else English.",
+        "This page opens from the For parents button at the bottom of the title screen."
+      ]
+    }
+  ]
+}

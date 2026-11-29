@@ -51,7 +51,7 @@ import {
 
 async function openGame(page: Page, lang: "ja" | "en") {
   await rigSeed(page);
-  await page.goto(`./?lang=${lang}`);
+  await page.goto(`./?judge=1&lang=${lang}`);
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 }
@@ -345,7 +345,7 @@ test("REQ-9.1.3, REQ-9.1.6: the fifth button has its label and caption; a tap in
   await startTrial(page, tap);
   expect(await gameState(page)).toMatchObject({ phase: "trial", trial: 1, crown: initialCrown });
 
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await enterCrown(page, tap);
   expect(await gameState(page)).toMatchObject({ phase: "trial", trial: 6 });

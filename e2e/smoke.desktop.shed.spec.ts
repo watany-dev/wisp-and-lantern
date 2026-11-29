@@ -23,7 +23,7 @@ test("REQ-5.10, REQ-5.14: plays the shed with the mouse only: a wrong tool, the 
   const errors = collectErrors(page);
   const click = clicker(page);
   await rigSeed(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 
@@ -64,7 +64,7 @@ test("REQ-5.10.3: a press that starts on a tool does not walk the hero, and a pr
 }) => {
   const click = clicker(page);
   await rigSeed(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await enterShed(page, click);
   const box = (await page.locator("canvas").boundingBox())!;

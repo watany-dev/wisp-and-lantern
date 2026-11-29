@@ -48,7 +48,7 @@ import {
 
 async function openGame(page: Page, lang: "ja" | "en") {
   await rigSeed(page);
-  await page.goto(`./?lang=${lang}`);
+  await page.goto(`./?judge=1&lang=${lang}`);
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 }
@@ -339,7 +339,7 @@ test("REQ-7.1.3, REQ-7.1.6: a tap elsewhere on the title still starts trial 1; t
   expect(canvas.width).toBe(390);
 
   // The new button opens trial 4 and nothing else; the other buttons still open theirs.
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await enterShadows(page, tap);
   expect(await gameState(page)).toMatchObject({ phase: "trial", trial: 4 });

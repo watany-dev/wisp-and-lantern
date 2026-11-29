@@ -48,7 +48,8 @@ property test in the same PR.
   recommended, record the question and your choice under Decisions in the PR, and continue.
 - Never push to `main`, never force-push, never edit playtest records.
 - e2e tests navigate with relative URLs (`page.goto("./?judge=1")`) so they work under any base path,
-  and read state through `window.__game`.
+  and read state through `window.__game`, which exists only with `?judge=1` (spec `10-parent-judge`). A test of
+  normal mode reads the screen instead.
 
 ## Cloud sessions
 - The sandbox is a fresh clone every time. The `SessionStart` hook `.kiro/hooks/setup.json` runs

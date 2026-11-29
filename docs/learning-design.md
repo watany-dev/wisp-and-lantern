@@ -14,6 +14,13 @@ Children aged 5–8 (primary) and their parents (secondary). Testers: the mainta
 | L4 | Keep secrets | Privacy | Never hand over keys, addresses or passwords. |
 | L5 | Tell it what's wrong | Feedback: say where and how | When a result is almost right, say which part to change and how, instead of asking again from the start. |
 
+## For parents
+
+The parent screen (the title's "For parents" button; text in `src/content/parents.*.json`, spec
+`10-parent-judge`) says each lesson's meaning with a real AI and, from the last column of the trials table, what the
+game simplifies, in parents' words, with a question to ask the child. Change it together with this file. It repeats the
+list below, so that no fixed rule of the game reads as a promise about real AI.
+
 ## What we do not teach
 
 - "AI knows everything", "it always does it right if you ask", "AI is your friend or family".

@@ -1,0 +1,22 @@
+{
+  "mode": "JUDGE",
+  "title": "title",
+  "trial": "trial",
+  "names": [
+    "The Dark Lane",
+    "The Locked Shed",
+    "The Wisp Field",
+    "The Listening Shadows",
+    "The Flickering Lantern",
+    "The Hollow Crown"
+  ],
+  "end": "end",
+  "picking": "picking",
+  "asked": "asked",
+  "round": "round",
+  "lamp": "lamp",
+  "of": "of",
+  "seconds": "s",
+  "score": "score",
+  "best": "best"
+}

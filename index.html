@@ -24,8 +24,124 @@
         touch-action: none;
       }
       #app {
+        position: relative;
         width: 100%;
         height: 100%;
+      }
+      /* Judge mode (?judge=1): the overlay sits above the game, and the game is fitted under it, never covered. */
+      body.judge {
+        box-sizing: border-box;
+        padding-top: 32px;
+      }
+      .judge-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        box-sizing: border-box;
+        height: 32px;
+        padding: 1px 8px 2px;
+        overflow: hidden;
+        font:
+          11px/14px "ZenMaru",
+          sans-serif;
+        color: #f4efe1;
+        background: #15152a;
+        border-bottom: 1px solid #ffd54a;
+        pointer-events: none;
+      }
+      /* The parent screen: HTML over the canvas, scrolled with one finger, the wheel or a scroll bar. */
+      .parents {
+        position: absolute;
+        inset: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+        background: #101024;
+        color: #f4efe1;
+        font:
+          16px/1.7 "ZenMaru",
+          sans-serif;
+        line-break: strict;
+        overflow-wrap: anywhere;
+      }
+      .parents-bar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+        padding: 10px 16px;
+        background: #1c1c38;
+        border-bottom: 1px solid #f4efe1;
+      }
+      .parents-langs {
+        display: flex;
+        gap: 8px;
+      }
+      .parents button {
+        min-height: 44px;
+        padding: 6px 14px;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 2px solid #f4efe1;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      .parents .parents-back {
+        color: #1b1b2a;
+        background: #ffd54a;
+        border-color: #ffd54a;
+      }
+      /* The language in use: a tick and an underline, not color alone. */
+      .parents-lang[aria-pressed="true"] {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+      }
+      .parents-lang[aria-pressed="true"]::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 12px;
+        margin: 0 10px 4px 2px;
+        border-right: 3px solid currentColor;
+        border-bottom: 3px solid currentColor;
+        transform: rotate(45deg);
+      }
+      .parents-body {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 12px 20px 48px;
+      }
+      .parents h1 {
+        font-size: 26px;
+      }
+      .parents h2 {
+        margin-top: 32px;
+        font-size: 21px;
+      }
+      .parents h3 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+      .parents-lesson {
+        margin: 14px 0;
+        padding: 12px 16px;
+        border: 1px solid #6c6c9a;
+        border-radius: 12px;
+      }
+      .parents dt {
+        margin-top: 8px;
+        color: #ffd54a;
+      }
+      .parents dd {
+        margin: 0;
+      }
+      .parents li {
+        margin: 6px 0;
       }
     </style>
   </head>

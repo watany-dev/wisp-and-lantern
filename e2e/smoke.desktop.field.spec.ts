@@ -23,7 +23,7 @@ test("REQ-6.9, REQ-6.13: plays the field with the mouse only: look, a wrong verd
   test.setTimeout(120_000);
   const errors = collectErrors(page);
   const click = clicker(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 
@@ -58,7 +58,7 @@ test("REQ-6.9.3: a press that starts on a star does not walk the hero, and a pre
   page,
 }) => {
   const click = clicker(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await enterField(page, click);
   const box = (await page.locator("canvas").boundingBox())!;

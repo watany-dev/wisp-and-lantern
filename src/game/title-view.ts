@@ -2,7 +2,7 @@
 // (the 60 seconds) and belongs to its card only; the shed's and the field's buttons say in their own captions
 // that they are 60-second runs too (REQ-5.1.1, REQ-6.1.6, REQ-7.1.6), so every sentence on the title matches
 // the trial it sits with. Trial 5's button does the same (REQ-8.1.6). Trial 6's caption says that it is three lamps,
-// with no clock (REQ-9.1.6).
+// with no clock (REQ-9.1.6). The "For parents" button's word is child-facing text too (REQ-10.1.1).
 
 import en from "../content/strings.en.json";
 import ja from "../content/strings.ja.json";
@@ -36,6 +36,8 @@ export type TitleView = {
   crown: string;
   /** The caption under the crown's label: three lamps, no clock. */
   crownCaption: string;
+  /** The button that opens the parent screen (REQ-10.1). */
+  parents: string;
 };
 
 export function titleView(lang: Lang): TitleView {
@@ -54,5 +56,6 @@ export function titleView(lang: Lang): TitleView {
     lanternCaption: lanternCaption(lang),
     crown: crownEnterLabel(lang),
     crownCaption: crownCaption(lang),
+    parents: s.grownups.enter,
   };
 }
