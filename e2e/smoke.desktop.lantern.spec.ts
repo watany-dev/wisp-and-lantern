@@ -30,7 +30,7 @@ test("REQ-8.11, REQ-8.15: plays trial 5 with the mouse only: a steady part, a wr
   const errors = collectErrors(page);
   const click = clicker(page);
   await rigSeed(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 
@@ -67,7 +67,7 @@ test("REQ-8.11.3: a press that starts on a part does not walk the hero, and a pr
   const click = clicker(page);
   // Seed 0 flickers in the handle, so the roof is a steady part.
   await rigSeed(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await enterLantern(page, click);
   const box = (await page.locator("canvas").boundingBox())!;

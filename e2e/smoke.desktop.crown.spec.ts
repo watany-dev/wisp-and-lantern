@@ -24,7 +24,7 @@ test("REQ-9.12, REQ-9.16: plays a chain of trial 6 with the mouse only, then Nex
   const errors = collectErrors(page);
   const click = clicker(page);
   await rigSeed(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
 
@@ -48,7 +48,7 @@ test("REQ-9.12.3: a press that starts on a part of the wisp's lamp does not walk
   test.setTimeout(90_000);
   const click = clicker(page);
   await rigSeed(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await enterCrown(page, click);
   const box = (await page.locator("canvas").boundingBox())!;

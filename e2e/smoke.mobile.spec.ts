@@ -21,7 +21,7 @@ import {
 
 test("boots on a phone and starts the game with a tap", async ({ page }) => {
   const errors = collectErrors(page);
-  await page.goto("./");
+  await page.goto("./?judge=1");
   const canvas = page.locator("canvas");
   await expect(canvas).toBeVisible();
   await expectBundledFont(page);
@@ -52,7 +52,7 @@ test("REQ-3.1, REQ-3.2, REQ-3.3, REQ-3.4, REQ-3.5: a color alone brings another 
   test.slow();
   const errors = collectErrors(page);
   const tap = tapper(page);
-  await page.goto("./?lang=ja");
+  await page.goto("./?judge=1&lang=ja");
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
   await startTrial(page, tap);
@@ -109,7 +109,7 @@ test("REQ-3.1, REQ-3.3, REQ-3.4, REQ-3.5: an object alone brings another color, 
 }) => {
   const errors = collectErrors(page);
   const tap = tapper(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await expectBundledFont(page);
   await startTrial(page, tap);
@@ -142,7 +142,7 @@ test("REQ-3.4: a complete request for another item is answered as before, withou
   page,
 }) => {
   const tap = tapper(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await startTrial(page, tap);
   await pickCards(page, tap, "red", wish.thing);
@@ -157,7 +157,7 @@ for (const lang of ["ja", "en"] as const) {
   test(`REQ-3.7: finishes offline after the first load, in ${lang}`, async ({ page, context }) => {
     const errors = collectErrors(page);
     const tap = tapper(page);
-    await page.goto(`./?lang=${lang}`);
+    await page.goto(`./?judge=1&lang=${lang}`);
     await expect(page.locator("canvas")).toBeVisible();
     await expectBundledFont(page);
     // Wait until nothing is in flight (the font), so the first load is complete before the
@@ -199,7 +199,7 @@ test("REQ-4.1 to REQ-4.6: the clock runs, finds add up, time up shows the score,
 }) => {
   const errors = collectErrors(page);
   const tap = tapper(page);
-  await page.goto("./?lang=en");
+  await page.goto("./?judge=1&lang=en");
   await expect(page.locator("canvas")).toBeVisible();
   await startTrial(page, tap);
 

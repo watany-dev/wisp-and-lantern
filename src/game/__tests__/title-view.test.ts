@@ -19,6 +19,7 @@ describe("titleView (REQ-6.1.6)", () => {
       lanternCaption: ja.lantern.timeAttack,
       crown: ja.crown.enter,
       crownCaption: ja.crown.caption,
+      parents: ja.grownups.enter,
     });
     expect(titleView("en")).toEqual({
       title: en.title,
@@ -34,6 +35,7 @@ describe("titleView (REQ-6.1.6)", () => {
       lanternCaption: en.lantern.timeAttack,
       crown: en.crown.enter,
       crownCaption: en.crown.caption,
+      parents: en.grownups.enter,
     });
   });
 

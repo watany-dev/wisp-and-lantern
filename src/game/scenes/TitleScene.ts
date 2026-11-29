@@ -5,6 +5,7 @@
 // .kiro/specs/04-score-attack/design.md, .kiro/specs/05-trial-grant-tools/design.md,
 // .kiro/specs/06-trial-verify-stars/design.md, .kiro/specs/07-trial-keep-secrets/design.md,
 // .kiro/specs/08-trial-tell-whats-wrong/design.md, .kiro/specs/09-trial-hollow-crown/design.md
+// Under the five, a quieter "For parents" button opens the parent screen (.kiro/specs/10-parent-judge/design.md).
 
 import Phaser from "phaser";
 import type { GameState } from "../../domain/state";
@@ -13,6 +14,7 @@ import type { Game } from "../judge";
 import { titleArt, titleFieldButton } from "../field-layout";
 import type { Rect } from "../lane-layout";
 import { titleLanternButton } from "../lantern-layout";
+import { parentsLabelSize, titleParentsButton } from "../parents-layout";
 import { sceneFor } from "../route";
 import { newSeed } from "../seed";
 import { titleShedButton } from "../shed-layout";
@@ -30,6 +32,7 @@ import { titleView, type TitleView } from "../title-view";
 import { drawButton, drawPanel, drawStar, palette } from "../ui/art";
 import { drawCrownIcon } from "../ui/crown-art";
 import { drawLantern } from "../ui/items";
+import { openParents } from "../ui/parents-page";
 import { drawPadlock } from "../ui/shadow-art";
 import { drawBackground } from "../ui/background";
 import { fitCamera } from "../ui/camera";
@@ -60,7 +63,13 @@ export class TitleScene extends Phaser.Scene {
   private shadows!: Entrance;
   private lantern!: Entrance;
   private crown!: Entrance;
+  private parents!: Phaser.GameObjects.Text;
   private lockUntil = 0;
+  /**
+   * The parent screen is open over the title. Phaser also listens for touches and clicks on the window, so presses on
+   * the page would reach the title; the title takes none while it is open.
+   */
+  private parentsOpen = false;
   private fromTrial = false;
   private touchGuarded = false;
 
@@ -73,6 +82,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.parentsOpen = false;
     this.lockUntil = this.fromTrial ? this.game.getTime() + returnLockMs : 0;
     fitCamera(this);
     drawBackground(this);
@@ -81,10 +91,11 @@ export class TitleScene extends Phaser.Scene {
     this.add.container(wisp.x, wisp.y, [createWispArt(this)]).setScale(wisp.scale);
     this.add.container(hero.x, hero.y, [createHero(this)]).setScale(hero.scale);
     this.createEntrances();
+    this.createParentsButton();
 
     // A press that hit an object (a button) is that object's, not the start of trial 1.
     this.input.on(Phaser.Input.Events.POINTER_DOWN, (_p: unknown, over: unknown[]) => {
-      if (over.length === 0 && this.game.getTime() >= this.lockUntil) this.start();
+      if (over.length === 0 && this.takesPresses()) this.start();
     });
     this.guardTouch();
     const unsubscribe = this.game_.subscribe((s) => this.render(s));
@@ -109,6 +120,38 @@ export class TitleScene extends Phaser.Scene {
     this.shed = this.createEntrance(titleShedButton, drawKey, () =>
       this.enter({ type: "StartShed", seed: newSeed() }),
     );
+  }
+
+  /**
+   * The "For parents" button: a dark panel with a light outline and word, unlike the gold entrances. It opens the
+   * parent screen over the title; the state stays on the title. Back from it, the title ignores taps for a moment, as
+   * after a trial, so a double tap on "Back" cannot start trial 1 (REQ-10.4.4).
+   */
+  private createParentsButton(): void {
+    const { x, y, width, height } = titleParentsButton;
+    const panel = this.add.graphics();
+    drawPanel(panel, width, height, palette.dark);
+    panel
+      .lineStyle(2, palette.white, 0.7)
+      .strokeRoundedRect(-width / 2, -height / 2, width, height, 14);
+    this.parents = this.add
+      .text(0, 0, "", { ...textStyle, fontSize: `${parentsLabelSize}px` })
+      .setOrigin(0.5);
+    const button = this.add.container(x, y, [panel, this.parents]).setSize(width, height);
+    button.setInteractive().on("pointerdown", () => this.openParents());
+  }
+
+  private openParents(): void {
+    if (this.game_.state().phase !== "title" || !this.takesPresses()) return;
+    this.parentsOpen = true;
+    openParents(this.game_, () => {
+      this.parentsOpen = false;
+      this.lockUntil = this.game.getTime() + returnLockMs;
+    });
+  }
+
+  private takesPresses(): boolean {
+    return !this.parentsOpen && this.game.getTime() >= this.lockUntil;
   }
 
   /** The canvas never scrolls or zooms the page, in every scene. Added once: the title can be entered again. */
@@ -165,7 +208,7 @@ export class TitleScene extends Phaser.Scene {
     type: "StartShed" | "StartField" | "StartShadows" | "StartLantern" | "StartCrown";
     seed: number;
   }): void {
-    if (this.game_.state().phase === "title") this.game_.dispatch(event);
+    if (this.game_.state().phase === "title" && !this.parentsOpen) this.game_.dispatch(event);
   }
 
   /** The title is only the first screen: once a trial starts, its scene takes over. */
@@ -191,5 +234,6 @@ export class TitleScene extends Phaser.Scene {
     this.lantern.caption.setText(view.lanternCaption);
     this.crown.label.setText(view.crown);
     this.crown.caption.setText(view.crownCaption);
+    this.parents.setText(view.parents);
   }
 }

@@ -6,6 +6,11 @@ Spec `09-trial-hollow-crown`. The last of the six trials. It teaches no new less
 `06-trial-verify-stars`, `REQ-5.n` to `05-trial-grant-tools`, `REQ-4.n` to `04-score-attack`, `REQ-3.n` to
 `03-trial-tell-vague-request`, `REQ-2.n` to `02-trial-tell` and `REQ-1.n` to the missing `01-core-loop`; none is reused.
 
+> **Scope note: the parent screen and judge features now exist ([`10-parent-judge`](../10-parent-judge/requirements.md)).**
+> "The parent screen" and "judge features" being out below describes this spec's scope. `10` adds a "For parents"
+> button under the title's lowest entrance, fills `parents.*.json`, and makes `?judge=1&trial=n` start a trial with a
+> state overlay. Trial 6 and the title's five entrances do not change.
+
 This adds a sixth trial on top of the existing base. It does not rebuild trials 1 to 5: the lane, the shed, the field,
 the shadows and the lantern keep their flows, clocks, scores and end screens. Unlike trials 1 to 5, trial 6 is not a
 60-second time attack. It has no clock and no score; it is cleared once, when the third lamp of the town is lit, and

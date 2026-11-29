@@ -21,7 +21,8 @@ inclusion: always
 - Named domain invariants (`INV-n`) are listed in `.kiro/steering/domain-invariants.md`; each one is
   referenced by a test in `src/domain/__tests__/*.pbt.test.ts`.
 - `e2e/` — Playwright smoke. Tests navigate with relative URLs (`page.goto("./?judge=1")`) and read
-  state through `window.__game`. Scenes are excluded from coverage and mutation testing (ADR 0003), so
+  state through `window.__game`, which exists only in judge mode (`?judge=1`); a test of normal mode reads the
+  screen. The parent screen is HTML (`ui/parents-page.ts`) and is read through locators. Scenes are excluded from coverage and mutation testing (ADR 0003), so
   the smoke is the only automated check of input handling. The mobile smoke (iPhone 13 profile, touch)
   drives the game with real taps and drags (`locator.tap()`, touch events), never by dispatching the
   event the input would produce. Each trial that lands gets one mobile smoke that plays it through
