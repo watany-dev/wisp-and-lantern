@@ -177,8 +177,18 @@ test("REQ-10.4.1: the page scrolls and the game under it takes no press", async 
       speed: 800,
     });
   } else {
-    await page.mouse.move(195, 500);
-    await page.mouse.wheel(0, 400);
+    // Mobile WebKit has neither a mouse wheel nor a touch drag in Playwright: check that the page is the scroll
+    // container a finger drags (taller than the screen, `overflow-y: auto`, `touch-action: pan-y`), then scroll it.
+    const container = await parentsPage(page).evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        taller: el.scrollHeight > el.clientHeight * 2,
+        overflow: style.overflowY,
+        touch: style.touchAction,
+      };
+    });
+    expect(container).toEqual({ taller: true, overflow: "auto", touch: "pan-y" });
+    await parentsPage(page).evaluate((el) => el.scrollBy(0, 400));
   }
   await expect.poll(scrolled).toBeGreaterThan(100);
   // The way back stays in view.

@@ -95,7 +95,10 @@ No test was deleted, no assertion was loosened, and no threshold, config or chec
     label…", `smoke.mobile.field.spec.ts` "the clue works without color…") hit the 30 s limit, and each passed alone
     in 19 s; spec 09's result was also measured with one worker. During the build the smoke caught the input leak
     above, a title reading that the night sky fooled, and a language reading too close to noise; the readings changed,
-    not the assertions (`docs/evidence/didnt-work.md`). Not run: WebKit, a real phone, the weekly device pass.
+    not the assertions (`docs/evidence/didnt-work.md`). CI's first WebKit run (PR #89) passed 82 of 83: on mobile WebKit
+    Playwright has no mouse wheel, so the scroll test's WebKit branch now checks the scroll container and its
+    `touch-action` and scrolls it from script; that branch runs only in CI. Not run here: WebKit, a real phone, the
+    weekly device pass.
 
 ## 7. README and records
 
