@@ -138,7 +138,9 @@ test("REQ-8.4, REQ-8.5, REQ-8.6: a tap on a steady part is fine; a point opens t
   await expectLit(page, true);
   await expectMarks(page, ["none", "none", "none"]);
   await expectButtons(page, ["single"]);
-  expect(await fingerprint(page, partArt("roof"))).toBe(roof);
+  // The right card's "+100" rises from the panel's middle, over the roof, and the sparks from the light fall across
+  // it for about a second. Once they are gone the roof's picture is the same as before.
+  await expect.poll(() => fingerprint(page, partArt("roof"))).toBe(roof);
   await page.screenshot({ path: "e2e/screenshots/mobile-lantern-en-lit.png" });
   expect(errors).toEqual([]);
 });
