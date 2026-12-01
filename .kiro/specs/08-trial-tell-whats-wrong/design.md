@@ -96,6 +96,12 @@ six rounds and never three times in a row on one.
 lantern's events on (`reduceLanternTrial` takes `TapPart`, `FixPart` and `NextLantern`), so no function grows past the
 complexity limit.
 
+> **Revision note (2026-12-01):** `reduceLanternTrial` is a name from this design that was never built. In `reducer.ts`
+> `reduceLaterTrial` sends `FixPart` to `fix` (which also scores) and `TapPart` and `NextLantern` to `reduceLantern`
+> in `lantern.ts`, through `withLantern`. Spec `09` added one more link, `reduceLastTrial`, so the chain is now
+> `reduceTrial`, `reduceLaterTrial`, `reduceLastTrial`, `reduceFieldTrial`. The behavior is as described. The text
+> above is left as it was written.
+
 ### Invariants
 
 INV-54 to INV-62 (see `requirements.md`) each have a property test in `lantern.pbt.test.ts`, which also runs INV-1 to

@@ -48,6 +48,12 @@ only goes up on an `Ask` that brings the wish, `INV-17` trial means time left an
 end screen takes only `Start`, `SetLang` and `MoveHeroTo`. `INV-14` says "inside a run" since a new run
 starts from a clean lane.
 
+> **Revision note (2026-12-01):** This section and the event table above describe the run of trial 1. INV-15 to
+> INV-17 and `Tick` were later widened to the other timed trials: the shed (`05` revision 2), the field (`06`
+> revision 3), trial 4 (`07`) and trial 5 (`08`). `Tick` does nothing only in trial 6 (`09`), and the end screen takes
+> the extra events of each trial (`StartShed`, `LeaveShed` and so on). The current wording is in
+> `.kiro/steering/domain-invariants.md`. The text above is left as it was written.
+
 ### Model checks
 
 The trial 1 model check ignores `run` in its state key (the score would make the state space endless) and

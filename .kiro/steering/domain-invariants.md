@@ -32,13 +32,17 @@ from `initialState`.
   "no clock, no score": it keeps only "the lane stays initial". INV-40 to INV-43 are new. INV-32 now says the
   run keeps its title values in the field, with `best` carried over from a run of the shed. Each of these has
   its property test in `shed.pbt.test.ts` (INV-15 to INV-17 for the shed are there, next to trial 1's in
-  `reducer.pbt.test.ts`).
+  `reducer.pbt.test.ts`). Revision note (2026-12-01): two statements in this paragraph were superseded. INV-32 no
+  longer says the run keeps its title values in the field: revision 3 of spec `06` gave the field its own run and
+  reworded it (see the `06` lines below and the table row). INV-15 to INV-17 here are the wording for trials 1 and 2;
+  spec `06` revision 3 and specs `07` and `08` widened them, and the table rows are the current wording.
 - Spec `06-trial-verify-stars` adds 26 to 39 (trial 3, the field: `field` in the state, `trial` 3; 25 is retired). INV-5, INV-8 to
   INV-24 describe trial 1's lane and run and trial 2's shed; they are unchanged and hold for every event
   sequence, including the field events, because INV-31 and INV-32 keep the field and the other trials apart.
   INV-1 to INV-4 are global and are also run over sequences that contain the field events. Revision 2 of the spec
   (the first build was a tap-to-reveal field, never merged) changed 26 to 32 in wording and retired 25; see the
-  next line.
+  next line. Revision note (2026-12-01): "26 to 39" includes 37, which revision 3 retired (see the revision 3 line
+  below); the table lists the numbers that are live.
 - Spec `06-trial-verify-stars`, revision 2: the child no longer "checks" a star by tapping it; a tap only looks, and
   the child decides "real" or "fake". number 25 ("a check marks exactly one star") described the event `CheckStar`,
   which no longer exists, so it is retired (written without the prefix here) and its job is split between INV-39
@@ -88,6 +92,11 @@ from `initialState`.
 
 The reducer is still the scaffold stub; `.kiro/specs/01-core-loop` replaces it and should revise
 INV-1 and INV-2 to match the real state.
+
+> **Revision note (2026-12-01):** The paragraph above dates from the scaffold and is no longer true. The spec
+> `01-core-loop` was never written (the other specs call it "the missing `01-core-loop`"). The reducer is the real
+> one, built by specs `02` to `09`. Spec `04-score-attack` revised INV-1 to include the end screen (`"over"`), and
+> INV-2 needed no change, so the table below is current. The paragraph is left as it was written.
 
 | id | invariant | test |
 |---|---|---|

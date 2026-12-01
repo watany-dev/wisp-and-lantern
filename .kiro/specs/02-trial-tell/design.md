@@ -8,6 +8,17 @@
 > count; and the decision "Missing card does nothing". Everything else below still holds. The text
 > below is left as it was written.
 
+> **Revision note (2026-12-01): `04-score-attack` and `10-parent-judge` also changed text below.**
+> `phase` is `"title" | "trial" | "over"` (the end screen), so "`phase` stays `"title" | "trial"`" no longer holds, and INV-1 covers `"over"`.
+> `balance.wishes` lists all six lane items, not three. `lane.again` says "Next", not "Play again". The layout
+> table is older than the top row: the HUD row is at y 24, the wish text and picture are at y 76, and the hero
+> starts at y 612 (`lane-layout.ts`). The placeholder PNGs are gone ("Why code-drawn art", "Offline"): no image
+> file is loaded or shipped, and only the font is bundled. The trial 1 model check visits 556 states
+> (`4 + 2 * 2 * 6 * (12 + 11)`), not 220. Trial 1 still has no way back to the title from its own screens, but the
+> title is shown again after the other trials' way back (`05` to `09`). The decision "No in-game language switch"
+> was changed by `10`: the parent screen has a language switch (REQ-10.3), and the trials still have none. The
+> current text is in `04`, and for the rules in `03`. The text below is left as it was written.
+
 Implements `requirements.md` (REQ-2.n). Follows ADR 0001 (pure reducer), ADR 0003 (gates) and the
 layout rules in `.kiro/steering/structure.md`. No new dependency, no new asset, no new ADR.
 

@@ -4,6 +4,13 @@ Implements `requirements.md` (REQ-3.n). Follows ADR 0001 (pure reducer), ADR 000
 layout rules in `.kiro/steering/structure.md`. No new dependency, no new asset, no new ADR. It changes
 `02-trial-tell`'s design in the places the table in `requirements.md` names, and nowhere else.
 
+> **Revision note (2026-12-01): `04-score-attack` changed text below.** `balance.wishes` lists all six lane items, so
+> the three-wish table of brought items covers only the first three wishes (the rule is the same for the other three,
+> and `lane.test.ts` writes all 30 rows), and the model check visits 556 states (`4 + 2 * 2 * 6 * (12 + 11)`), not
+> 280. `lane.again` says "Next", not "Play again". INV-14 reads "inside a run only `Retry` changes the lane". The
+> current text is in `04` and, for INV-14, in `.kiro/steering/domain-invariants.md`. The text below is left as it
+> was written.
+
 ## Play flow
 
 ```text
@@ -111,6 +118,11 @@ the others (picks weighted so that single-card asks are common):
 | INV-12 | After any sequence, when `asked` with exactly one card: the brought item differs from the wish. |
 | INV-13 | After any sequence, when `asked` with both cards: the brought item equals the pick. |
 | INV-14 | Every step that starts with `asked`: the pick has a card, and any event other than `Retry` leaves the lane equal. |
+
+> **Revision note (2026-12-01):** This check of INV-14 is the one written for this spec. Since `04-score-attack` a
+> step that starts a new run (`Start` on the end screen) also changes the lane, back to the initial one, so the
+> property is limited to steps inside a run. See `reducer.pbt.test.ts` and the INV-14 row in
+> `.kiro/steering/domain-invariants.md`. The text above is left as it was written.
 
 Each property is shown to fail on a deliberately broken reducer or rule before it is kept (recorded in
 `tasks.md`).

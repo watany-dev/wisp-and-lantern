@@ -98,6 +98,12 @@ trials of a run: `timed`, the list of trials 1 to 5, replaces `Object.values(tri
 same state (INV-71). `start` also resets `crown`. `startCrown` and `leaveCrown` do not touch `run`: on the title the run
 is already a fresh one (every way to the title restarts it), and trial 6 never moves it.
 
+> **Revision note (2026-12-01):** Two names in this design were not built as written. `reduceCrownTrial` does not
+> exist: `reduceLaterTrial` passes the crown's events on to `reduceLastTrial` in `reducer.ts`, which guards them with
+> `inTrial(state, trials.crown)` and calls `reduceCrown` in `crown.ts`, through `withCrown`. `sameAsWish` (in the
+> paragraph on `cardsOf` above) is `sameLamp(a, b)` in `crown.ts`: it compares two lamps part by part, and the wish is
+> `wishOf(crown)`. The behavior is as described. The text above is left as it was written.
+
 ### Invariants
 
 INV-63 to INV-74 (see `requirements.md`) each have a property test in `crown.pbt.test.ts`, which also runs INV-1 to

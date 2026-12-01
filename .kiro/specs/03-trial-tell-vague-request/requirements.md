@@ -9,6 +9,13 @@ and `REQ-1.n` to the missing `01-core-loop`; neither is reused.
 This is not a rebuild. Trial 1 is live and playable. Everything this spec does not name keeps working
 as `02-trial-tell` specified it.
 
+> **Revision note (2026-12-01): `04-score-attack` and `10-parent-judge` changed text below.**
+> INV-14 ("only `Retry` changes the lane") now reads "inside a run only `Retry` changes the lane", because a new run starts from a clean lane; the row
+> in `.kiro/steering/domain-invariants.md` is current. The "play again" button of REQ-3.4.6 and of the REQ-2.6.3 row
+> says "Next", because "play again" now means a new run (REQ-4.8.3). INV-8 to INV-13 and the other requirements are
+> current. The "Out" item "a language switch in the game" was changed by `10`: the parent screen has one (REQ-10.3),
+> and the trials still have none. The text below is left as it was written.
+
 ## Why (the 2026-11-09 playtest of the published build)
 
 - Picking only a color, or only an object, and tapping the wisp did nothing except change the message
@@ -77,6 +84,10 @@ New invariants:
 | INV-12 | A request with only one card never brings the wish. |
 | INV-13 | A request with both cards brings exactly that pair, the wish or not. |
 | INV-14 | After a search the pick has at least one card, and only `Retry` changes the lane. |
+
+> **Revision note (2026-12-01):** INV-14 above is the wording of this spec. `04-score-attack` made it "inside a run
+> only `Retry` changes the lane: what was asked cannot change. A new run starts from a clean lane." That is the
+> current wording, in `.kiro/steering/domain-invariants.md`. The text above is left as it was written.
 
 ## Glossary
 
