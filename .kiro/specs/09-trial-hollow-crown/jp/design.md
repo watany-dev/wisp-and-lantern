@@ -50,6 +50,8 @@
 
 `reducer.ts` には `startCrown` と `leaveCrown` が加わり、クラウンのイベントは `inTrial(state, trials.crown)` で守られた枝で `crown` だけを変えます。`Tick` はランのある試練でだけ動きます。`Object.values(trials)` の代わりに試練1〜5の一覧 `timed` を使うので、試練6での `Tick` は同じ状態を返します（INV-71）。`start` は `crown` も初期値に戻します。`startCrown` と `leaveCrown` は `run` に触れません。タイトルの run はいつも新しいもので（タイトルへのどの道も run をやり直す）、試練6は run を動かさないからです。
 
+> **改訂注記（2026-12-01）:** 英語版のこの節には、実装された名前と違う名前が2つあります。`reduceCrownTrial` は存在しません。`reducer.ts` で `reduceLaterTrial` はクラウンのイベントを `reduceLastTrial` へ渡し、そこで `inTrial(state, trials.crown)` を確かめて `crown.ts` の `reduceCrown` を `withCrown` 経由で呼びます。`sameAsWish` は `crown.ts` の `sameLamp(a, b)` で、2つのランプを部分ごとに比べます。ほしいランプは `wishOf(crown)` です。動きは説明どおりです。上の本文は書いたときのままです。
+
 ### 不変条件
 
 INV-63〜INV-74（`requirements.md`）には、それぞれ `crown.pbt.test.ts` にプロパティテストがあり、新しいイベントを含む列で INV-1〜INV-4 も走らせます。INV-15〜INV-17 は文を変えません。試練6は `run` を変えないので（INV-71）、どの列でもそのまま成り立ちます。

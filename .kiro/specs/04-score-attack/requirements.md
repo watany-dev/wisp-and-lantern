@@ -5,6 +5,14 @@
 > run. Trial 2 (The Locked Shed) has no run, clock or score; its table of what changes is in `05`. A tap on the title
 > still starts a run, except a tap on trial 2's button. Nothing in the text below is changed.
 
+> **Revision note (2026-12-01): the scope note above is out of date.** Revision 2 of `05` gave trial 2 a 60-second run
+> with the clock, the score and the end screen of trial 1 (REQ-5.7.1, REQ-5.7.5), and the field (`06` revision 3),
+> trial 4 (`07`) and trial 5 (`08`) have one too. Only trial 6 has no clock and no score (`09`). So "Trial 2 ... has no
+> run, clock or score" no longer holds. REQ-4.6.2 is trial 1's (the shed has its own, REQ-5.6.4 of `05`), and so is
+> the single button of the end screen (REQ-4.6.1): the end screens of trials 2 to 5 add a second button, back to the
+> title. A tap on the title that hits no button still starts a run of trial 1; the buttons are the entrances of
+> trials 2 to 6 and, since `10`, "For parents". The text above and below is left as it was written.
+
 Spec `04-score-attack`. Requirement ids are `REQ-4.n`. `REQ-3.n` belongs to
 `03-trial-tell-vague-request`, `REQ-2.n` to `02-trial-tell`; none is reused.
 

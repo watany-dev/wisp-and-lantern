@@ -28,7 +28,8 @@ inclusion: always
   event the input would produce. Each trial that lands gets one mobile smoke that plays it through
   taps and drags. Use `dispatch` from `e2e/helpers.ts` only to set up state that has no UI yet.
 - `scripts/` — repository gates (`check-*`), tools (`subset-font.mjs`, `metrics.mjs`) and hook
-  scripts (`evidence-log.sh`, `bootstrap-ptuf.sh`). `scripts/__tests__/` runs every gate against fixtures.
+  scripts (`setup-session.sh`, `bootstrap-node.sh`, `evidence-log.sh`, `bootstrap-ptuf.sh`).
+  `scripts/__tests__/` runs every gate against fixtures.
 - `.kiro/` — specs (`specs/<spec>/requirements.md`, `design.md`, `tasks.md`), steering, hooks,
   agents, skills. See `.kiro/skills/README.md` for `/kick` and `/wrapup`.
 - `.kiro/specs/<spec>/jp/` — the Japanese translation of that spec (`requirements.md`, `design.md`,
@@ -36,9 +37,16 @@ inclusion: always
   request as the English file. Identifiers, paths, commands and ids (`REQ-n.m`, `INV-n`) stay as in the
   original. Japanese is allowed there through `scripts/check-cjk-allowlist.txt`; `check-trace` reads
   only the English files.
+- Revision notes. A spec records what was true when it was written, so a later spec or revision does not
+  edit its sentences. When a statement is no longer true, add a blockquote under it, or at the top of the
+  file, that starts `> **Revision note (YYYY-MM-DD):**`, says which statement is superseded, names where the
+  current rule is (a later spec, `domain-invariants.md` or the code) and ends with "The text above is left as
+  it was written." Put the same note, translated, in the `jp/` copy with the same date. The older "Scope
+  note" and "Partly replaced by" notes at the top of a file do the same job.
 - `.kiro/agents/` — `reviewer` (diff review for the PR's Reviewer section) and `kid-reader`
   (reads child-facing strings as a 6-year-old would).
-- `.kiro/hooks/` — `evidence-log.json` appends a record to `docs/evidence/kiro-log/` when the agent
+- `.kiro/hooks/` — `setup.json` runs `scripts/setup-session.sh` when a session starts (the Node check and
+  `npm ci`). `evidence-log.json` appends a record to `docs/evidence/kiro-log/` when the agent
   stops. `ptuf.json` installs ptuf when a session starts and checks every tool call against
   `.ptuf.yaml` before it runs.
 - `docs/adr/` — architecture decisions. Add a record when a change reverses or extends one.
