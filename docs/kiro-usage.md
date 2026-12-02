@@ -34,7 +34,7 @@ commit, `fbedf6a` (2026-11-03, "add steering, evidence hook, and reviewer and ki
 |---|---|---|
 | `product.md` | what the game teaches, and hard rules 1 to 7. The file says to append new rules and never renumber. | Other files cite "hard rule n" (`AGENTS.md`, "Hard rules"). `agents/kid-reader.md` lists it under `resources` and checks rules 2 and 7. `agents/reviewer.md` checks rules 1 to 7. |
 | `tech.md` | the pinned stack, and the check that enforces each hard rule | `AGENTS.md`, "Layout", points to it. |
-| `structure.md` | directory layout, test helpers, and where specs and their `jp/` translations live | Each spec's `design.md` cites it for layout: `02-trial-tell/design.md` line 12, `10-parent-judge/design.md` line 4. |
+| `structure.md` | directory layout, test helpers, and where specs and their `jp/` translations live | Each spec's `design.md` cites it for layout: `02-trial-tell/design.md` line 23, `10-parent-judge/design.md` line 4. |
 | `domain-invariants.md` | the named invariants `INV-n` | `scripts/check-trace.mjs` fails CI when an id has no property test (stated at the top of the file). Specs add rows here: `07-trial-keep-secrets/tasks.md` line 53, `09-trial-hollow-crown/tasks.md` line 57. |
 
 The rules in steering are backed by gates, so they do not depend on the agent remembering them.
@@ -42,7 +42,7 @@ The rules in steering are backed by gates, so they do not depend on the agent re
 settings in `vite.config.ts`, and rule 6 to `scripts/check-licenses.mjs`.
 
 Steering changed as the work went on. After trial 1, Kiro Agent added the rule that Japanese spec
-translations live in `jp/` with English as the source (`structure.md` line 34, commit `a5bd66f`).
+translations live in `jp/` with English as the source (`structure.md` line 35, commit `a5bd66f`).
 Some later edits to these files were committed under the repository owner's account, for example
 `product.md` in `65088f7` (trial 5). They are not claimed here as Kiro's.
 
