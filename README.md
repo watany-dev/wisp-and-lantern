@@ -72,7 +72,7 @@ Wisp & Lantern is for children aged 5 to 8, with a grown-up nearby. The helper i
 - `src/domain/` pure game rules, `src/game/` Phaser scenes, `src/content/` text and cards (JSON).
 - `e2e/` Playwright smoke, `perf/` benchmark harness, `scripts/` repository checks and tools.
 - `.github/` CI, PR gate, preview and production deploys, nightly checks.
-- `.kiro/` specs, steering, hooks and agents. `docs/` design notes, checklists and `docs/evidence/`.
+- `.kiro/` specs, steering, hooks, agents and skills. `docs/` design notes, checklists and `docs/evidence/`.
 
 ## Prior work
 
@@ -80,11 +80,53 @@ None.
 
 ## Tooling
 
-The build scaffold (Vite+, Phaser, test and CI configuration) started from a standard template. Vite+ bundles Vite, Vitest, Oxlint and Oxfmt; their settings live in `vite.config.ts`. CI lints the workflows with zizmor and zghalint. All specs, steering, hooks, agents and game logic are built with Kiro; see `docs/kiro-usage.md`.
+The build scaffold (Vite+, Phaser, test and CI configuration) started from a standard template. Vite+ bundles Vite, Vitest, Oxlint and Oxfmt; their settings live in `vite.config.ts`. CI lints the workflows with zizmor and zghalint. Kiro is the AI development tool: many commits are authored by `kiro-agent` and the others by the repository owner. Which Kiro surface and features ran in each session is recorded only where `docs/kiro-usage.md` says so; the files in `.kiro/` alone do not show that a hook or a custom agent ran.
 
 ## Third-party tools
 
-_To be written: libraries and services used, with versions from `package.json`._
+Versions are the ones pinned in `package.json`, `.nvmrc`, `.github/workflows/` and `scripts/`; those files win if this list is out of date. Kiro is the AI development tool and is not listed here; see [Kiro usage](#kiro-usage). Nothing below is Kiro, and a CI or nightly result is a GitHub Actions result, not a Kiro result.
+
+**Shipped in the game** (the only runtime dependency, plus the font):
+
+| item | version | use |
+|---|---|---|
+| [Phaser](https://phaser.io/) | 4.2.1 (MIT) | game engine, bundled into the page |
+| Zen Maru Gothic | subset of the OFL 1.1 font | the only font; see [credits](public/assets/CREDITS.md) |
+
+There are no image or sound files. No analytics, ad or network library is used.
+
+**Build, test and check** (`devDependencies`, not shipped):
+
+| tool | version | use |
+|---|---|---|
+| Node.js, npm | 26 (`.nvmrc`), npm 11.20.0 | runtime and package manager |
+| Vite+ (`vite-plus`, with `vite` aliased to `@voidzero-dev/vite-plus-core`) | 1.4.0 | `vp`: Vite build, Oxlint, Oxfmt |
+| Vitest, `@vitest/coverage-v8` | 5.0.5 | unit tests and coverage |
+| fast-check | 4.10.2 | property tests |
+| Stryker (`@stryker-mutator/core`, `@stryker-mutator/vitest-runner`) | 10.1.1 | mutation tests |
+| Playwright (`@playwright/test`) | 1.64.1 | smoke tests on WebKit (phone) and Chromium (desktop) |
+| TypeScript, `@types/node` | 7.0.2, 26.6.6 | type check |
+| knip | 6.44.1 | unused files, exports and dependencies |
+| `subset-font`, `fontkit` | 2.9.0, 2.0.4 | build the font subset and check its coverage |
+
+**CI and hosting** (`.github/workflows/`; actions are pinned to a commit SHA, the release is in the comment next to it):
+
+| service or action | version | use |
+|---|---|---|
+| GitHub Pages, GitHub Actions, Dependabot | n/a | hosting, CI, weekly dependency updates |
+| `actions/checkout`, `actions/cache`, `actions/upload-artifact`, `actions/download-artifact` | v7.0.1, v6.1.0, v7.0.2, v8.0.2 | CI plumbing |
+| `voidzero-dev/setup-vp` | v1.22.0 | set up Node and Vite+, install dependencies |
+| `JamesIves/github-pages-deploy-action`, `rossjrw/pr-preview-action` | v4.9.0, v1.8.2 | production deploy, PR previews |
+| `zizmorcore/zizmor-action`, `watany-dev/zghalint` | v0.8.0, v0.0.3 | lint the workflows |
+| `gitleaks/gitleaks-action` | v3.0.0 | secret scan |
+| Semgrep (Docker image) | 1.178.0, `p/default` rules | static analysis; results go to GitHub through `github/codeql-action/upload-sarif` v4.39.1 |
+| ShellCheck (Docker image) | 0.11.0 | lint `scripts/*.sh` |
+
+**Agent guardrail and copied skills** (in `.kiro/`; they run next to Kiro and are not part of it):
+
+- [ptuf](https://github.com/watany-dev/ptuf) v0.7.0 (Apache-2.0), a separate project by the repository owner, created before this repository. A Kiro `PreToolUse` hook calls it; its binary is downloaded with a pinned checksum by `scripts/bootstrap-ptuf.sh`. `watany-dev/zghalint` above is also the owner's earlier project.
+- `.kiro/skills/`: adapted from [watany-dev/chokkin](https://github.com/watany-dev/chokkin) (MIT); `formal-spec-extraction` is a translation of [mizchi's playbook](https://gist.github.com/mizchi/db7817e6fc077d567c41cd9d41bb1c53); `ponytail-review` is copied unchanged from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) at `bd6176a` (MIT, license in its folder).
+- The aggregation of the property-test evidence for trials 2 to 6 (pull request #93) was drafted with pi, a tool that is not Kiro. It is not counted as Kiro development or as a test run.
 
 ## Kiro usage
 
