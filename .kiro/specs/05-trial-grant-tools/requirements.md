@@ -7,6 +7,11 @@
 > otherwise unchanged by it. Revision 3 of `06` then gives the field a clock too, so wherever this file says
 > that the field's button says "No timer", the field's button now says "How many in 60 seconds?" as well.
 
+> **Revision note (2026-12-01):** The row for `Tick` in "Changes to a shared entrance, event or screen" says `Tick`
+> acts "in trial 1 and in trial 2; in the field it does nothing". Revision 3 of `06` gave the field a clock, and `07`
+> and `08` did the same for trials 4 and 5, so `Tick` now acts in trials 1 to 5 and does nothing only in trial 6
+> (`09`). The text below is left as it was written.
+
 Spec `05-trial-grant-tools`, **revision 2**. Teaches learning goal L2 (`docs/learning-design.md`): a helper
 can only act with the tools it is given, so hand over the one it needs. Requirement ids are `REQ-5.n`.
 `REQ-4.n` belongs to `04-score-attack`, `REQ-3.n` to `03-trial-tell-vague-request`, `REQ-2.n` to
@@ -463,6 +468,12 @@ Ids 6, 7 and 25 are retired; 1 to 5, 8 to 24 and 26 to 39 are in use at the star
 INV-32 (trial 3) now says the run keeps its title values in the field: a full clock and no score, with `best`
 carried over from a run of the shed. INV-1 to INV-5 and INV-8 to INV-14 keep their text and their tests.
 `.kiro/steering/domain-invariants.md` gets a note on this revision, the reworded rows and the four new ones.
+
+> **Revision note (2026-12-01):** INV-32 no longer says this. Revision 3 of `06` gave the field its own run, so INV-32
+> now says only that the events of trials 1 and 2 return the same state in trial 3 (the lane and the shed stay
+> initial), and says nothing about `run`. INV-15 to INV-17 in the table above are the wording for trials 1 and 2; later
+> specs widened them to trials 3 to 5. The current wording of all of them is in
+> `.kiro/steering/domain-invariants.md`. The text above is left as it was written.
 
 ## Verification summary
 

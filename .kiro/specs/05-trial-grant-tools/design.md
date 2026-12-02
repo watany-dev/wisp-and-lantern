@@ -162,6 +162,10 @@ a fixed rule of the game, not a claim about real AI:
 is changed. INV-32 (trial 3) changes one assertion: `run` keeps its title values in the field, with `best`
 allowed to differ, because a run of the shed can set the best before the child comes to the field.
 
+> **Revision note (2026-12-01):** The assertion described here was replaced. Revision 3 of `06` gave the field its own
+> run, so INV-32 no longer says `run` keeps its title values in the field. The current INV-32 is in
+> `.kiro/steering/domain-invariants.md`. The text above is left as it was written.
+
 ### Model check (`shed.model.test.ts`)
 
 Scope: the entrance from the title by the shed button, and every state after it, including the end screen

@@ -211,6 +211,13 @@ The new ones are in `requirements.md`. Their scope with respect to the existing 
 | INV-31, INV-32 | the field and the other trials cannot touch each other | kept numbers |
 | 25 | (retired) | the event it described is gone |
 
+> **Revision note (2026-12-01):** Two rows above are the table of revision 2. In the row "INV-5, INV-8 to INV-17",
+> "because INV-32 keeps `lane` and `run` untouched" and "Unchanged" no longer hold: revision 3 widened INV-15 to
+> INV-17 to the field's own run, and INV-32 now keeps only the lane and the shed initial. The row "INV-37, INV-38 |
+> the clear and the leave | new" is out of date too: number 37 (the cleared trial) was retired in revision 3, and
+> INV-38 is the leave from a run or the end screen. The current rows are in `requirements.md` ("Invariants") and in
+> `.kiro/steering/domain-invariants.md`. The text above is left as it was written.
+
 ### Model check (`field.model.test.ts`)
 
 Scope: the entrance from the title by the field button with two seeds, every state after it (the run, the rounds, the
@@ -449,6 +456,10 @@ dispatch `InspectStar` for a star's tap and the button's event for a button, and
 dispatches no `Tick`, so nothing in the field counts time. The fields are reset in `create`, because Phaser
 reuses the scene object. The hero floor drag is the shed's: a press that hit no object walks the hero.
 
+> **Revision note (2026-12-01):** "It dispatches no `Tick`" is revision 2. Since revision 3 `FieldScene` dispatches
+> `Tick` from `update`, like the lane and the shed, and the field counts the 60 seconds ("Revision 3" at the top of
+> this file). The text above is left as it was written.
+
 Painting is code only: `ui/field-art.ts` (the slot, and `drawClueStar`: halo, body, rim), `ui/star-card.ts` (the
 slot widget: star, word, tick, and the white frame of the star in the lens), `ui/field-lens.ts` (the lens and the
 closing line), `ui/field-buttons.ts` (one widget per slot, hidden when not used; a tick or a ring of dots on the
@@ -489,6 +500,13 @@ from every kept star. No red, no shake of the screen, no sound.
 | desktop smoke (`smoke.desktop.field.spec.ts`) | the same with the mouse; a held press on a star leaves the hero still | REQ-6.9, 6.13 |
 
 `tasks.md` carries the requirement, test and result for each task.
+
+> **Revision note (2026-12-01):** Two cells of this table are the wording of revision 2. In the row for
+> `reducer.test.ts`, "`lane`, `run` and `shed` untouched" no longer holds for `run`: since revision 3 a verdict scores
+> and `Tick` acts in the field, so `run` is the field's own. In the row for `field.pbt.test.ts`, "INV-26 to INV-39" is
+> the range of revision 2: number 37 is retired, and INV-44, INV-45 and INV-15 to INV-17 for the field are there too.
+> The current rows are in `requirements.md` and `.kiro/steering/domain-invariants.md`. The text above is left as it
+> was written.
 
 ### How the smoke sees the picture
 
@@ -593,3 +611,7 @@ before the page loads and requiring that none is called during a whole sort.
 - A child may read "the wisp mixed it up" as "the wisp is silly". The words give no reason to; the playtest
   should note it.
 - The model check has 19,356 states and takes about 1 second; the broken-game runs take 1 to 2 seconds each.
+
+> **Revision note (2026-12-01):** 19,356 states is the model of revision 2. The model of revision 3 has 9,904 states
+> ("Revision 3" at the top of this file, and `recordedStates` in `field.model.test.ts`). The text above is left as it
+> was written.

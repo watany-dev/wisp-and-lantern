@@ -55,6 +55,8 @@
 
 `reducer.ts` には `startLantern`、`leaveLantern`、`fix` が増えます。`Tick` は試練5でも働き（試練の一覧が1つ増える）、`start` は `lantern` も捨てます。試練のイベントは `reduceLaterTrial` を通り、影とランタンのイベントを振り分けるので、どの関数も複雑さの上限を超えません。
 
+> **改訂注記（2026-12-01）:** 英語版のこの箇所にある `reduceLanternTrial` は、設計上の名前で実装されていません。`reducer.ts` では `reduceLaterTrial` が `FixPart` を `fix`（得点も付ける）へ、`TapPart` と `NextLantern` を `lantern.ts` の `reduceLantern` へ `withLantern` 経由で渡します。spec `09` が `reduceLastTrial` を1つ足したので、連鎖は今は `reduceTrial`、`reduceLaterTrial`、`reduceLastTrial`、`reduceFieldTrial` です。動きは説明どおりです。上の本文は書いたときのままです。
+
 ### 不変条件
 
 INV-54〜INV-62（`requirements.md` を参照）は、それぞれ `lantern.pbt.test.ts` にプロパティテストを持ちます。このファイルは新しいイベントを含む列で INV-1〜INV-4 と INV-15〜INV-17 も走らせます。`.kiro/steering/domain-invariants.md` に行と範囲の注記があります。

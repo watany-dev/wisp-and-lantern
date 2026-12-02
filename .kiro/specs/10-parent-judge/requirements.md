@@ -169,6 +169,10 @@ As a judge, I want to open one trial straight away, so that I can see it in the 
    Every trial still opens from its entrance on the title in normal mode.
 3. The title changes only by the parent button (REQ-10.1).
 
+> **Revision note (2026-12-01):** "INV-1 to INV-74" in item 1 means the invariants that are live in
+> `.kiro/steering/domain-invariants.md`. The numbers 6, 7, 25 and 37 lie inside that range, were retired earlier (specs
+> `03` and `06`) and stay retired; this spec retires nothing. The text above is left as it was written.
+
 ### REQ-10.9 Portrait, one finger, mouse, no color, no network
 
 1. The parent button and every control of the parent screen work with one finger and with a mouse (hard rule 7).

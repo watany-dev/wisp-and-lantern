@@ -12,6 +12,15 @@
 > tap of REQ-2.1.1 still starts this trial, except a tap on trial 2's own button on the title. Nothing in the
 > text below is changed.
 
+> **Revision note (2026-12-01): `04-score-attack` and `10-parent-judge` also changed text below.** "Everything else
+> below still holds" in the first note speaks only of what `03` replaced. REQ-2.1.3 ("no screen other than the
+> title and this trial exists"): the end screen exists (`phase` `over`, REQ-4.5.1), and each later trial has its own scene. REQ-2.6.3 (the
+> "play again" button after a right result): the button says "Next", because "play again" now means a new run
+> (REQ-4.8.3), and the wishes cycle through all six lane items (REQ-4.4.1). REQ-2.12.2 ("the bundled placeholder
+> images"): there are none, and all art is drawn in code (REQ-4.10.1). The current text is in `04`. The "Out" item
+> "a language switch inside the game" was changed by `10`: the parent screen has one (REQ-10.3), and the trials still
+> have none. The text below is left as it was written.
+
 Spec `02-trial-tell`. Teaches learning goal L1 (`docs/learning-design.md`): a helper does exactly what
 you ask, so ask clearly. Requirement ids are `REQ-2.n`; `REQ-1.n` belongs to the missing
 `01-core-loop` spec (for example `REQ-1.11` in `e2e/helpers.ts`) and is not reused.
