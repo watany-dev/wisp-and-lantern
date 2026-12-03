@@ -8,7 +8,7 @@
 - [ ] Trial 1 is solvable in grayscale
 - [ ] Thumbnail GIF uploaded
 - [ ] `docs/evidence/pbt/` has results for all 6 trials and matches the PBT section of the write-up
-- [ ] Numbers in the write-up match `docs/evidence/metrics.md` right after `npm run metrics` (plus `environment.md` and `reviewer-log.md`); "What didn't work" cites at least 2 entries from `didnt-work.md`
+- [ ] Kiro usage numbers in the write-up match `docs/evidence/metrics.md` right after `npm run metrics` (plus `environment.md` and `reviewer-log.md`); test and CI numbers match the CI run or `tasks.md` Result they cite in `docs/kiro-evidence.md`; "What didn't work" cites at least 2 entries from `didnt-work.md`
 - [ ] Production is green in the nightly liveness check
 - [ ] Category = Costume Contest; the description explains what the spookiness does in each trial
 - [ ] Bonuses: blog post published (mentions Kiroween 2026), social posts start with `#KiroweenHackathon26`, Ghost of Kiroween Past if registered in 2025
