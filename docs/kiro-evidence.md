@@ -2,6 +2,8 @@
 
 Drafted 2026-11-30 by pi from existing repository files and GitHub records. The aggregation is not counted as Kiro development or test execution.
 
+Updated 2026-12-03 by Kiro (Kiro Web) for issue #79 only: [#101](https://github.com/watany-dev/wisp-and-lantern/pull/101) and a replay of both old seeds on main [`54bcdbc`](https://github.com/watany-dev/wisp-and-lantern/commit/54bcdbca7768159c2d2cb557cbe34dc8c3086f2d). The changed statements are marked **Update 2026-12-03**; everything else is still the 2026-11-30 aggregation.
+
 ## Baseline and how to read this ledger
 
 - Repository: `watany-dev/wisp-and-lantern`. The main HEAD checked with gh was [`4f2331250af05f037bcc915f73796ddbc1d01ae3`](https://github.com/watany-dev/wisp-and-lantern/commit/4f2331250af05f037bcc915f73796ddbc1d01ae3), the merge of #89, dated 2026-11-29 14:10:08 UTC. **Nine specs, 02–10**, exist. Spec 01 tasks/Result do not exist in this snapshot and are not reconstructed here.
@@ -31,18 +33,21 @@ Standard test locations: domain `src/domain/__tests__/`, game `src/game/__tests_
 |---|---|---|
 | [CI 46271327511](https://github.com/watany-dev/wisp-and-lantern/actions/runs/46271327511) (2026-11-29 UTC, success) | audited HEAD `4f233125…`. `test`: **64 files / 1,389 passed**, PBT files: reducer **16**, shed **22**, field **22**, shadows **18**, lantern **19**, crown **18**. `static`: **70 invariants, 0 without tests**. `smoke`: **83 passed**. | `FC_RUNS=100` (workflow and job log). Ordinary seed not fixed or printed: **unverified**. Test job runtime **Node 26.13.1**, distinct from tasks' authoring **26.13.0**. Workflow/Playwright configuration uses WebKit for mobile smoke and Chromium for desktop. |
 | [nightly 46173770862](https://github.com/watany-dev/wisp-and-lantern/actions/runs/46173770862) (2026-11-28 UTC, success) | `0974844fb783dea654f3f5dd8db0b3c4aa7702c5` (#88 merge). `pbt-deep`: **6 files / 115 passed**, same PBT counts per file as above. | Log reproduction line: **`FC_SEED=963899482 FC_RUNS=2000 vp test run pbt`**. Before the audited main HEAD; not a nightly run on that HEAD. |
-| [#79](https://github.com/watany-dev/wisp-and-lantern/issues/79) [nightly 44143833535](https://github.com/watany-dev/wisp-and-lantern/actions/runs/44143833535) (2026-11-17 UTC, failure) | `e814c1e23c68b0c055032a68ed03f9234a1676da`. Field INV-16/44, **2 failed / 58 passed**. Counterexample `StartShed → PickTool(key) → GiveTool`. | **seed 1684465137, path `1839:2:0:2:3:4`, FC_RUNS=2000**. Revalidation of old seeds **1684465137 / 1018481229 on the audited HEAD was not performed (B5)**. The original run/path for 1018481229 remains **unverified** from the retrieved primary sources. The issue was OPEN with no comments when checked. |
+| [#79](https://github.com/watany-dev/wisp-and-lantern/issues/79) [nightly 44143833535](https://github.com/watany-dev/wisp-and-lantern/actions/runs/44143833535) (2026-11-17 UTC, failure) | `e814c1e23c68b0c055032a68ed03f9234a1676da`. Field INV-16/44, **2 failed / 58 passed**. Counterexample `StartShed → PickTool(key) → GiveTool`. | **seed 1684465137, path `1839:2:0:2:3:4`, FC_RUNS=2000**. Revalidation of old seeds **1684465137 / 1018481229 on the audited HEAD was not performed (B5)**. The original run/path for 1018481229 remains **unverified** from the retrieved primary sources. The issue was OPEN with no comments when checked. **Update 2026-12-03:** both seeds replayed on `54bcdbc`, see the next row. #79 is still OPEN; closing it is for the maintainer. |
+| **Update 2026-12-03:** seed replay by Kiro Web, in the session, not in CI | main `54bcdbca7768159c2d2cb557cbe34dc8c3086f2d` (merge of [#101](https://github.com/watany-dev/wisp-and-lantern/pull/101)), Node 26.13.0. `FC_SEED=1684465137 FC_RUNS=2000 vp test run pbt`: **6 files passed** (reducer 16, shed 22, shadows 18, lantern 19, crown 18, field 22). `FC_SEED=1018481229 FC_RUNS=2000 vp test run pbt`: **6 files passed**, same counts. INV-16 and INV-44 passed in both. | The run log is not stored in the repository; rerun the two commands to reproduce. A pass at these seeds does not show where 1018481229 came from: issue #79 links only run 44143833535, whose seed is 1684465137. |
 
 `vitest.setup.ts` configures `numRuns = FC_RUNS ?? 100` and optional `FC_SEED`. `src/domain/__tests__/support/pbt.ts` replays matching regressions with seed/path before running the normal assertion. PBT file test counts include generator-reach checks, so they must not be calculated as “115 properties × 2000 cases”.
 
-Current [`pbt-regressions.json`](../src/domain/__tests__/support/pbt-regressions.json) has **2 entries**:
+Current [`pbt-regressions.json`](../src/domain/__tests__/support/pbt-regressions.json) has **4 entries** (**Update 2026-12-03**: it had 2 at the audited HEAD; #101 added the last two):
 
 | property | seed | path | recorded cause |
 |---|---|---|---|
 | `lantern-score-only-goes-up-on-a-right-card` | 661011412 | `24:0:3:3:2:4:4:5:6:5:6:5:4:6:5:5` | A step that left trial 5 and scored in trial 4 was judged as trial 5. |
 | `field-score-only-goes-up-on-a-right-verdict` | -2132514310 | `50:3:1:5:7:8:8` | A step that opened the shed from the title and scored was judged as field. |
+| `field-score-only-goes-up-on-a-right-verdict` | 1684465137 | `1839:2:0:2:3:4` | #79's nightly counterexample `StartShed → PickTool(key) → GiveTool`, added by [#101](https://github.com/watany-dev/wisp-and-lantern/pull/101). |
+| `field-scores-once-on-a-verdict` | 1684465137 | `1839:2:0:2:3:4` | The same counterexample for INV-44, added by #101. |
 
-Both correspond to #81 / spec 08 task records. The JSON has neither of #79's two old seeds. Do not treat #79 as resolved solely because of a later green run and these two entries. The aggregation audit did not rerun tests, regression replays, mutation tests or deliberate breaks.
+The first two correspond to #81 / spec 08 task records. **Update 2026-12-03:** the JSON now has #79's seed 1684465137 (#101), but not 1018481229. #101 states that the #79 failure has the same cause as the `-2132514310` entry (a shed step judged as the field's), inferred from the counterexample and the passing replay rather than from a new investigation. The aggregation audit did not rerun tests, regression replays, mutation tests or deliberate breaks.
 
 ## Separating Kiro from other tools
 
@@ -51,11 +56,12 @@ Both correspond to #81 / spec 08 task records. The JSON has neither of #79's two
 - Which of Web/CLI/IDE was used for all sessions of the other specs, and the details of all prompts and tool calls, remain **unverified**. Commit authors do not prove who performed each operation or that hooks/custom agents ran. The existence of `.kiro/` files is not evidence of execution.
 - Tasks/PRs for specs 05–10 state that `reviewer` / `kid-reader` were not run and their rubrics were applied manually. Do not attribute the recorded `semantic_reviewer` runs for specs 06 and 10 to the repository's `reviewer`. The platform/product attribution of `semantic_reviewer` is also **unverified**.
 - CI / nightly are **GitHub Actions** results. Do not describe an authoring sandbox's local Chromium touch profile as a real device or WebKit execution.
+- **Update 2026-12-03 by Kiro**: Kiro Web replayed the two #79 seeds and wrote the marked updates in this file and in `evidence/pbt/trial-3.md`. #101's commit `e114721` is authored as Kiro Agent, so it is attributed the same way as the PRs listed above.
 - **Pi aggregation**: read source/PR/run/log records with gh and assembled the six evidence drafts. At that stage it did not modify the repository, push, create a PR or start a new test run. Subsequent PR preparation is separate from that aggregation and is not attributed to Kiro.
 
 ## Not performed or unverified
 
-- Revalidation of both #79 old seeds on the audited HEAD was **not performed** (B5). The original log for 1018481229 still needs identification.
+- Revalidation of both #79 old seeds on the audited HEAD was **not performed** (B5). **Update 2026-12-03:** both seeds were replayed on the later main `54bcdbc` and passed (see "Execution evidence"); they were not replayed on the audited HEAD itself. The original log for 1018481229 still needs identification.
 - Real-device or child playtests and educational effect/retention validation were **not performed** in this aggregation. Automated tests and general PR playtest mentions do not establish that they happened.
 - Old smoke/coverage/mutation figures in spec Results are authoring records; each old log was not independently rechecked or rerun. No unlisted figures have been filled in.
 - Old descriptions remain, including INV-37 in spec 06 design and scaffold wording in steering. They were not silently edited; the requirements revision note, current tests and Result generations are distinguished instead.
