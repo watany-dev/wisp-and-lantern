@@ -10,5 +10,17 @@
     "seed": -2132514310,
     "path": "50:3:1:5:7:8:8",
     "note": "Found on main during spec 08's full check: the generator opens the shed from the title with StartShed and a freed cat scores, which INV-16 and INV-40 allow for the shed. The field's run properties (INV-15, INV-16, INV-44) now judge only steps that start or end in trial 3, as the lantern's do."
+  },
+  {
+    "property": "field-score-only-goes-up-on-a-right-verdict",
+    "seed": 1684465137,
+    "path": "1839:2:0:2:3:4",
+    "note": "Issue #79 (nightly 44143833535, old SHA e814c1e): StartShed, PickTool(key), GiveTool from the title. The generator starts the shed from the title and a freed cat scores, which INV-16 and INV-40 allow for the shed. The field's run properties now judge only steps that start or end in trial 3 (same cause as the entry above)."
+  },
+  {
+    "property": "field-scores-once-on-a-verdict",
+    "seed": 1684465137,
+    "path": "1839:2:0:2:3:4",
+    "note": "Issue #79 (nightly 44143833535, old SHA e814c1e): StartShed, PickTool(key), GiveTool from the title. The generator starts the shed from the title and a freed cat scores, which INV-16 and INV-40 allow for the shed. The field's run properties now judge only steps that start or end in trial 3 (same cause as the entry above)."
   }
 ]
