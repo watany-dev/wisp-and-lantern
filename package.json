@@ -34,7 +34,7 @@
     "@types/node": "26.6.6",
     "@vitest/coverage-v8": "5.0.5",
     "fast-check": "4.10.2",
-    "fontkit": "2.0.4",
+    "fontkit": "3.0.0",
     "knip": "6.44.1",
     "subset-font": "2.9.0",
     "typescript": "7.0.2",
