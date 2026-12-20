@@ -25,26 +25,26 @@
     "check": "mkdir -p .cache && (npm run static && npm run knip && npm run test && npm run verify && npm run lint:shell && npm run mutation && npm run build && node scripts/check-size.mjs; echo $? > .cache/last-test-status; exit $(cat .cache/last-test-status))"
   },
   "dependencies": {
-    "phaser": "4.2.1"
+    "phaser": "4.3.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1",
+    "@playwright/test": "1.66.0",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.0.5",
-    "fast-check": "4.10.2",
+    "fast-check": "4.11.0",
     "fontkit": "2.0.4",
-    "knip": "6.44.1",
-    "subset-font": "2.9.0",
+    "knip": "6.56.0",
+    "subset-font": "2.10.0",
     "typescript": "7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-    "vite-plus": "1.4.0",
-    "vitest": "5.0.5"
+    "vite-plus": "1.10.0",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=26 <27"
